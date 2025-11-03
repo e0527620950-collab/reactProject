@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>כניסת משתמש - חנות מוצרי ניקיון</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(to right, #0099ff, #66ccff);
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+        }
+        .form-container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideUp 1s forwards 0.5s;
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 2px solid #66ccff;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .message {
+            color: #555;
+            margin-top: 10px;
+        }
+    </style>   
+</head>
+<body>
+
+    <h2>ברוך הבא לחנות המובילה למוצרי ניקיון!</h2>
+    <div class="form-container">
+        <form onsubmit="event.preventDefault(); saveUserName();">
+            <label for="name">שם מלא:</label><br>
+            <input type="text" id="name" name="name" required><br>
+
+            <label for="email">מייל:</label><br>
+            <input type="email" id="email" name="email" required><br>
+
+            <button onclick="goToNextPage()">הירשם עכשיו</button>
+        </form>
+        <p class="message">הירשם לקבלת עדכונים על מבצעים והנחות!</p>
+        
+
+    <script>
+        function saveUserName() {
+            const userName = document.getElementById("name").value;
+            if (userName) {
+                localStorage.setItem("userName", userName);
+                alert("שם המשתמש נשמר!");
+            } else {
+                alert("הזן את שמך לפני הרשמה!");
+            }
+        }
+
+        // פונקציה להציג את שם המשתמש אם הוא כבר נשמר
+        window.onload = function() {
+            const savedName = localStorage.getItem("userName");
+            if (savedName) {
+                document.getElementById("name").value = savedName;
+                alert("שלום, כבר נרשמת בעבר!");
+            }
+        };
+
+        // פונקציה למעבר לדף הבא
+        function goToNextPage() {
+            window.location.href = "./menu.html"; // כאן תשנה לדף הבא שברצונך להעביר אליו
+        }
+    </script>
+    </body>
+</html>

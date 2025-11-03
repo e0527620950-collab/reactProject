@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>חנות מוצרי ניקיון</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            direction: rtl;
+        }
+
+        nav {
+            background-color: #4fa3e8;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-around;
+            padding: 14px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        nav a {
+            padding: 16px;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #3578b7;
+        }
+
+        .header-image {
+            width: 100%;
+            height: 400px;
+            background-image: url('https://via.placeholder.com/1200x400');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .container {
+            margin-top: 100px;
+            padding: 20px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #333;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* קטגוריות */
+        .category-title {
+            margin-top: 40px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            border-bottom: 2px solid #4fa3e8;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- תפריט נפתח (Hamburger) -->
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    <div class="menu">
+        <a href="#home">בית</a>
+        <a href="#about">אודות</a>
+        <a href="#products">מוצרים שלנו</a>
+        <a href="#contact">צור קשר</a>
+    </div>
+
+    <!-- תפריט ראשי -->
+    <nav>
+        <a href="#home">בית</a>
+        <a href="#about">אודות</a>
+        <a href="#products">מוצרים</a>
+        <a href="#contact">צור קשר</a>
+    </nav>
+
+    <!-- תמונה ראשית -->
+    <div class="header-image"></div>
+
+    <div class="container">
+        <!-- אודות -->
+        <div id="about" class="section">
+            <h2>אודות</h2>
+            <p>ברוכים הבאים לחנות מוצרי הניקיון שלנו! אנחנו מציעים מגוון רחב של מוצרים שיעשו את הבית שלכם מבריק ונקי.</p>
+        </div>
+
+        <!-- מוצרים שלנו -->
+        <div id="products" class="section">
+            <h2>מוצרים שלנו</h2>
+
+            <!-- קטגוריה - מנקי רצפות -->
+            <div class="category-title">מנקי רצפות</div>
+            <div class="products">
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200" alt="מנקה רצפות 1">
+                    <h3>מנקה רצפות 1</h3>
+                    <p>תיאור של מנקה רצפות 1.</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200" alt="מנקה רצפות 2">
+                    <h3>מנקה רצפות 2</h3>
+                    <p>תיאור של מנקה רצפות 2.</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200" alt="מנקה רצפות 3">
+                    <h3>מנקה רצפות 3</h3>
+                    <p>תיאור של מנקה רצפות 3.</p>
+                </div>
+            </div>
+
+            <!-- קטגוריה - מנקי חלונות -->
+            <div class="category-title">מנקי חלונות</div>
+            <div class="products">
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200" alt="מנקה חלונות 1">
+                    <h3>מנקה חלונות 1</h3>
+                    <p>תיאור של מנקה חלונות 1.</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200" alt="מנקה חלונות 2">
+                    <h3>מנקה חלונות 2</h3>
+                    <p>תיאור של מנקה חלונות 2.</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200" alt="מנקה חלונות 3">
+                    <h3>מנקה חלונות 3</h3>
+                    <p>תיאור של מנקה חלונות 3.</p>
+                </div>
+            </div>
+
+            <!-- קטגוריה - פטנטים -->
+            <div class="category-title">פטנטים</div>
+            <div class="products">
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200" alt="פטנט 1">
+                    <h3>פטנט 1</h3>
+                    <p>תיאור של פטנט 1.</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200" alt="פטנט 2">
+                    <h3>פטנט 2</h3>
+                    <p>תיאור של פטנט 2.</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200" alt="פטנט 3">
+                    <h3>פטנט 3</h3>
+                    <p>תיאור של פטנט 3.</p>
+                </div>
+            </div>
+
+            <!-- קטגוריה - רהיטים -->
+            <div class="category-title">רהיטים</div>
+            <div class="products">
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200" alt="רהיט 1">
+                    <h3>רהיט 1</h3>
+                    <p>תיאור של רהיט 1.</p>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200" alt="רהיט 2">
+                    <h3>רהיט 2<
